@@ -4,10 +4,39 @@
 data = []
 line = input()
 result = []
+s = ""
+
+
 
 while line:
+    s += line
     data.append(line)
     line = input()
+
+print(data)
+print(s)
+
+def can_repeat(barcode,r):
+    # Create array to map index to chars
+    slots = [None] * r
+
+
+    for i in range(len(barcode)):
+        slot = i % r
+
+        #continue if illegible char
+        if barcode[i] == "?": continue
+
+        #add char mapping to slots for first character that accesses this index in slot
+        if slots[slot] is None:
+            slots[slot] = barcode[i]
+
+        #Compare against whats already in there
+        elif slots[slot] != barcode[i]:
+            return False
+
+    return True
+
 
 
 def matching_substring(s1, s2):
@@ -20,33 +49,27 @@ def matching_substring(s1, s2):
 #Helper function to find smallest repeating subsequence
 def smallest_substring(barcode):
     r = 1
-    triggered = False
-    while r < len(barcode) and not triggered:
-        substring = barcode[:r]
-        multiply_len = (len(barcode) // len(substring)) + 1
-        matching_sequence = substring * multiply_len
-        print(substring)
-        #loop through every character
-        print(matching_substring(barcode,matching_sequence))
-        if matching_substring(barcode, matching_sequence):
-            result.append(len(substring))
+    while r <= len(barcode):
+
+        if can_repeat(barcode,r):
+            result.append(r)
+            break
 
 
 
 
         r += 1
-
-
-
-
+    return r
 
 #loop through all barcodes
 for i in range(len(data)):
-   result.append(smallest_substring(data[i]))
+
+    print(smallest_substring(data[i]))
 
 
-
-
-print(result)
+#Answer for part one
+print(sum(result))
+#Answer for part two
+print(smallest_substring(s))
 
 
