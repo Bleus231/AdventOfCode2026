@@ -2,15 +2,13 @@
 
 instructions = ["[*9]" ,"[bksp]", "[1->9]", "[9]", "[0->6]", "[*8]", "[2]", "[/3]", "[oct]"]
 instructions_combinations = []
+instructions_results = [0] * len(instructions)
 res = set()
+res.add(0)
 
-#Loop through all possible combinations
-for i in range(len(instructions)):
-    for j in range(len(instructions)):
-        for k in range(len(instructions)):
-            instructions_combinations.append((instructions[i],instructions[j],instructions[k]))
-
-
+res_p2 = set()
+#adding starting number to set -> 0
+res_p2.add(0)
 #Code logic
 
 #Functions for instructions
@@ -60,7 +58,6 @@ def replace(num,instruction):
 def octal(num):
     num_int = int(num)
     num_octal = format(num_int,'o') #Converts num to octal and formats it correctly removing Oo prefix
-    format
     return int(num_octal)
 
 #[bksp] - removes right most digit of displayed value
@@ -104,27 +101,33 @@ def function_parser(num,instruction):
     else:
         return replace(num, instruction)
 
-#loop through every combination:
-for combination in instructions_combinations:
-    a,b,c = combination
 
-    result = function_parser(0,a)
-    result = function_parser(result,b)
-    result = function_parser(result,c)
-    #print(f"Result is {result} with type {type(result)}")
-    if isinstance(result,str):
-        print("Type is str!")
-        print(a,b,c)
+#Second approach for part 1 - apply each button 3 times
+for _ in range(3):
+    current_result = set()
+    for num in res:
+        for instruction in instructions:
+            result = function_parser(num, instruction)
+            current_result.add(result)
 
-
-    res.add(result)
-
+    res = current_result
 
 print(sum(res))
 
+seen = set()
+seen.add(0)
+
+#Solution for part 2 -> return sum of digits <= 4
+while res_p2:
+    current_result = set()
+    for num in res_p2:
+        for instruction in instructions:
+            result = function_parser(num, instruction)
+            if result not in seen and result < 10000:
+                current_result.add(result)
+                seen.add(result)
+
+    res_p2 = current_result
 
 
-
-
-
-
+print(sum(seen))
